@@ -1,19 +1,19 @@
 name: Update slow data
- 
+
 on:
   schedule:
     - cron: "15 20 * * *"   # early morning in Sydney
     - cron: "15 4 * * *"    # early afternoon in Sydney (retries anything that failed)
     - cron: "15 12 * * *"   # late evening in Sydney
   workflow_dispatch:         # adds a "Run workflow" button for manual runs
- 
+
 permissions:
   contents: write
- 
-concurrency:                 # never push at the same time as the RSI job
-  group: data-commit
+
+concurrency:
+  group: slow-data
   cancel-in-progress: false
- 
+
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -32,6 +32,5 @@ jobs:
           git add slow.json
           git diff --staged --quiet && exit 0
           git commit -m "Update slow data"
-          git pull --rebase
-          git push
- 
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 10; done
+          exit 1
