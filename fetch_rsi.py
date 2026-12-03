@@ -1,10 +1,10 @@
 """Hourly RSI data for the crypto dashboard, run by GitHub Actions. Writes rsi.json.
- 
+
 RSI(14), Wilder method, on four candle sizes: 1 hour, 1 day, 1 week, 1 month.
 Weekly and monthly candles are built from daily candles, so each coin needs only two requests.
 "1 year" is shown as history: the market average daily RSI today vs 1 day, 1 week, 1 month and 1 year ago
 (an RSI on yearly candles would need 14 years of data).
- 
+
 Sources (free, no key):
   CoinLore      market cap ranking, to pick the largest coins
   Hyperliquid   hourly and daily candles for every coin it lists
@@ -14,15 +14,15 @@ import datetime as dt
 import json
 import time
 import urllib.request
- 
+
 TOP_N = 100                      # how many coins to show
 TRACKED = ["BTC", "ETH", "SOL", "LINK", "HYPE", "TAO", "AAVE", "QNT"]
 PERIOD = 14
 HL = "https://api.hyperliquid.xyz/info"
 UA = {"User-Agent": "Mozilla/5.0 crypto-dashboard", "Content-Type": "application/json"}
 STABLE = {"USDT", "USDC", "DAI", "FDUSD", "TUSD", "USDE", "USDS", "PYUSD", "USD1", "BUSD", "USDD", "RLUSD", "USDTB", "USDF"}
- 
- 
+
+
 def get(url, body=None, tries=4):
     for attempt in range(tries):
         try:
@@ -34,8 +34,8 @@ def get(url, body=None, tries=4):
             print(f"  retry {attempt + 1} for {url[:60]} ({e}), waiting {wait}s")
             time.sleep(wait)
     return None
- 
- 
+
+
 def rsi_series(closes, n=PERIOD):
     """Wilder RSI for every point from index n onwards (None before)."""
     out = [None] * len(closes)
@@ -50,13 +50,13 @@ def rsi_series(closes, n=PERIOD):
         al = (al * (n - 1) + losses[i - 1]) / n
         out[i] = 100.0 if al == 0 else 100 - 100 / (1 + ag / al)
     return out
- 
- 
+
+
 def last_rsi(closes):
     s = rsi_series(closes)
     return round(s[-1], 1) if s and s[-1] is not None else None
- 
- 
+
+
 def aggregate(daily, key):
     """daily: list of (datetime, close). Returns closes of each week or month (last close of the period)."""
     out, cur = [], None
@@ -68,8 +68,8 @@ def aggregate(daily, key):
         else:
             out[-1] = c
     return out
- 
- 
+
+
 def hl_candles(coin, interval, days):
     end = int(time.time() * 1000)
     start = end - days * 86400000
@@ -77,8 +77,8 @@ def hl_candles(coin, interval, days):
     if not rows:
         return []
     return [(dt.datetime.utcfromtimestamp(r["t"] / 1000), float(r["c"])) for r in rows]
- 
- 
+
+
 def kraken_candles(sym, minutes):
     pair = f"{sym}USD"
     j = get(f"https://api.kraken.com/0/public/OHLC?pair={pair}&interval={minutes}")
@@ -86,8 +86,8 @@ def kraken_candles(sym, minutes):
         return []
     key = [k for k in j["result"] if k != "last"][0]
     return [(dt.datetime.utcfromtimestamp(int(r[0])), float(r[4])) for r in j["result"][key]]
- 
- 
+
+
 def coin_rsi(hourly, daily):
     hc = [c for _, c in hourly]
     dc = [c for _, c in daily]
@@ -112,9 +112,14 @@ def coin_rsi(hourly, daily):
         "ch7": round((dc[-1] / dc[-8] - 1) * 100, 2) if len(dc) >= 8 and dc[-8] else None,
         "ch30": round((dc[-1] / dc[-31] - 1) * 100, 2) if len(dc) >= 31 and dc[-31] else None,
         "ch1y": round((dc[-1] / dc[-366] - 1) * 100, 2) if len(dc) >= 366 and dc[-366] else None,
+        # reference closes 7, 30 and 365 days back: the worker divides the live price by these,
+        # so the moves stay current even if this job runs late
+        "ref7": dc[-8] if len(dc) >= 8 else None,
+        "ref30": dc[-31] if len(dc) >= 31 else None,
+        "ref1y": dc[-366] if len(dc) >= 366 else None,
     }
- 
- 
+
+
 def main():
     # 1. coin list: largest coins by market cap that Hyperliquid lists, plus tracked coins
     meta = get(HL, {"type": "metaAndAssetCtxs"})
@@ -139,7 +144,7 @@ def main():
     else:  # CoinLore down: fall back to Hyperliquid volume ranking
         order = sorted(hl_names, key=lambda s: -vol.get(s, 0))
     selected = TRACKED + [s for s in order if s not in TRACKED][:TOP_N - len(TRACKED)]
- 
+
     # 2. candles and RSI per coin
     coins = []
     for s in selected:
@@ -160,14 +165,14 @@ def main():
         r.update({"symbol": s, "name": names.get(s, s), "mcap": mcap.get(s), "src": src, "tracked": s in TRACKED})
         coins.append(r)
         print(f"{s}: 1h {r['h1']}  1d {r['d1']}  1w {r['w1']}  1M {r['m1']}")
- 
+
     coins.sort(key=lambda c: -(c["mcap"] or 0))  # largest first, tracked coins at their real rank
- 
+
     # 3. market averages and overbought / oversold counts
     def avg(vals):
         vals = [v for v in vals if v is not None]
         return round(sum(vals) / len(vals), 1) if vals else None
- 
+
     summary = {}
     for tf in ("h1", "d1", "w1", "m1"):
         vals = [c[tf] for c in coins if c[tf] is not None]
@@ -175,14 +180,14 @@ def main():
                        "count": len(vals)}
     summary["h1"]["prev"] = avg([c["h1_prev"] for c in coins])
     history = {k: avg([c["hist"].get(k) for c in coins]) for k in ("now", "d1", "w1", "m1", "y1")}
- 
+
     out = {"updated": dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ"), "period": PERIOD, "summary": summary,
            "history": history, "coins": coins}
     with open("rsi.json", "w") as f:
         json.dump(out, f, separators=(",", ":"))
     print(json.dumps({"coins": len(coins), "summary": summary, "history": history}, indent=1))
- 
- 
+
+
 if __name__ == "__main__":
     main()
  
