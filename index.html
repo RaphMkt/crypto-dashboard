@@ -33,7 +33,7 @@ h2{font:600 1.05rem/1.2 var(--head);margin:0 0 12px}
 button{font:600 .85rem var(--body);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:pointer}
 section{margin-top:28px}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
- 
+
 /* hero: the score tape */
 .hero{display:grid;grid-template-columns:auto 1fr;gap:20px 28px;align-items:center;margin-top:18px}
 .big{font:700 4.4rem/1 var(--head);letter-spacing:-.03em}
@@ -46,7 +46,7 @@ section{margin-top:28px}
 .groups{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
 .grp{border-top:3px solid var(--line);padding-top:6px;font-size:.85rem;color:var(--muted)}
 .grp b{display:block;font:600 1.2rem var(--head);color:var(--ink)}
- 
+
 /* coins */
 .coins{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .coin .top{display:flex;justify-content:space-between;align-items:baseline}
@@ -58,7 +58,7 @@ section{margin-top:28px}
 .chg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:10px;font-size:.85rem;text-align:center}
 .chg span{display:block;color:var(--muted);font-size:.75rem}
 .up{color:var(--bull)} .dn{color:var(--bear)} .fl{color:var(--flat)}
- 
+
 /* indicator matrix */
 .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 table{width:100%;border-collapse:collapse;min-width:1000px}
@@ -78,7 +78,7 @@ tr.detail td{background:var(--soft);font-size:.88rem;color:var(--muted)}
 tr.detail[hidden]{display:none}
 .detail dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0}
 .detail dt{font-weight:600;color:var(--ink)}
- 
+
 /* news */
 .two{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
 .other{border-bottom:1px solid var(--line);padding:10px 0}
@@ -119,7 +119,7 @@ ul.news small{color:var(--muted)}
 .tablehead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 8px}
 @media (max-width:900px){ .rsi-top{grid-template-columns:1fr} }
 footer{margin-top:32px;color:var(--muted);font-size:.85rem;max-width:80ch}
- 
+
 @media (max-width:900px){
   .coins,.coinnews{grid-template-columns:repeat(2,1fr)}
   .two{grid-template-columns:1fr}
@@ -138,9 +138,9 @@ footer{margin-top:32px;color:var(--muted);font-size:.85rem;max-width:80ch}
     <h1>Crypto dashboard</h1>
     <div class="meta"><span id="stamp">Loading data</span> &nbsp; <button id="refresh" type="button">Refresh</button></div>
   </header>
- 
+
   <div id="error"></div>
- 
+
   <div class="hero" id="hero" aria-live="polite">
     <div>
       <div class="big" id="gscore">..</div>
@@ -152,18 +152,18 @@ footer{margin-top:32px;color:var(--muted);font-size:.85rem;max-width:80ch}
     </div>
     <div class="groups" id="groups"></div>
   </div>
- 
+
   <section>
     <h2>Tracked coins</h2>
     <div class="coins" id="coins"></div>
   </section>
- 
+
   <section>
     <h2>Indicators and scores</h2>
     <p class="meta" style="margin-top:-6px">Each indicator scores from −2 (pushes prices down) to +2 (pushes prices up). A dot means the market reading applies to that coin. Tap a row for the coin level readings.</p>
     <div class="panel scroll"><table id="matrix" aria-label="Indicator scores"></table></div>
   </section>
- 
+
   <section>
     <h2>Market momentum: relative strength index (RSI 14)</h2>
     <p class="meta" style="margin-top:-6px">Part of the demand picture: about 100 of the largest cryptos, updated hourly. Above 70 is overbought, below 30 oversold.</p>
@@ -185,7 +185,7 @@ footer{margin-top:32px;color:var(--muted);font-size:.85rem;max-width:80ch}
       <p class="meta" id="rsiStamp" style="margin-top:10px"></p>
     </div>
   </section>
- 
+
   <section class="two">
     <div class="panel">
       <h2>Other cryptos in the news</h2>
@@ -197,22 +197,22 @@ footer{margin-top:32px;color:var(--muted);font-size:.85rem;max-width:80ch}
       <ul class="news" id="feed"></ul>
     </div>
   </section>
- 
+
   <section>
     <h2>Latest news on tracked coins</h2>
     <div class="coinnews" id="coinnews"></div>
   </section>
- 
+
   <section>
     <h2>Search interest, last 12 months</h2>
     <div class="panel"><div class="spark" id="spark"><p class="meta">Updated daily by GitHub Actions</p></div></div>
   </section>
- 
+
   <footer>
     Scores are mechanical signals built from public data (CoinLore, Hyperliquid, OKX, Kraken, Alternative.me, Yahoo Finance, New York Fed, FRED, Google Trends, Wikipedia, crypto news RSS feeds from CoinDesk, Cointelegraph, Decrypt, The Block, CryptoSlate and BBC World, and OKX listing announcements). News scores use a simple word list, so treat them as a pointer to read the headline, not a verdict. Not financial advice.
   </footer>
 </div>
- 
+
 <script>
 // ===================== CONFIG =====================
 const WORKER_URL = "https://crypto-data.rmaffaires.workers.dev"; // your Cloudflare Worker, no trailing slash
@@ -220,7 +220,7 @@ const REFRESH_MINUTES = 10;
 const SYMS = ["BTC", "ETH", "SOL", "LINK", "HYPE", "TAO", "AAVE", "QNT"];
 const FEED_TABS = [["regulation","Regulation"],["etf","ETF"],["whales","Whales"],["listings","Listings"],
   ["hacks","Hacks"],["contracts","Partnerships"],["famous","Famous people"],["geo","Geopolitics"]];
- 
+
 // ===================== HELPERS =====================
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -241,10 +241,10 @@ function pctCell(v){
 function price(v){ if (v == null) return "n/a"; return "$" + (v >= 1000 ? v.toLocaleString("en-AU",{maximumFractionDigits:0}) : v >= 1 ? v.toFixed(2) : v.toPrecision(3)); }
 function ago(d){ const t = Date.parse(d); if (!t) return ""; const h = (Date.now() - t) / 36e5; return h < 1 ? "just now" : h < 24 ? Math.round(h) + "h ago" : Math.round(h / 24) + "d ago"; }
 function toneDot(t){ const c = t > 0 ? css("--bull") : t < 0 ? css("--bear") : css("--line"); return `<span class="dot" style="background:${c}"></span>`; }
- 
+
 // ===================== RENDER =====================
 let DATA = null, activeTab = "regulation";
- 
+
 function render(d){
   DATA = d;
   const g = d.global || {};
@@ -254,19 +254,19 @@ function render(d){
   $("gmark").style.left = (g.score ?? 50) + "%";
   $("groups").innerHTML = Object.entries(g.groups || {}).map(([k, v]) =>
     `<div class="grp" style="border-top-color:${scoreColour(v)}"><b>${v ?? "n/a"}</b>${esc(k)}</div>`).join("");
- 
+
   $("coins").innerHTML = SYMS.map(s => {
     const c = (d.coins || {})[s] || {};
     return `<div class="panel coin">
       <div class="top"><span class="nm">${esc(c.name || s)} <span class="meta">${s}</span></span>
         <span class="sc" style="color:${scoreColour(c.score)}">${c.score ?? "n/a"}</span></div>
-      <div class="px">${price(c.price)}${c.rank ? " &nbsp; rank " + c.rank : ""} &nbsp; ${verdict(c.score)}</div>
+      <div class="px" title="${esc(c.priceSrc || "")}">${price(c.price)}${c.rank ? " &nbsp; rank " + c.rank : ""} &nbsp; ${verdict(c.score)}</div>
       <div class="mini"><i style="width:${c.score ?? 0}%;background:${scoreColour(c.score)}"></i></div>
       <div class="chg"><div><span>1 day</span>${pctCell(c.ch24)}</div><div><span>7 days</span>${pctCell(c.ch7)}</div>
         <div><span>1 month</span>${pctCell(c.ch30)}</div><div><span>1 year</span>${pctCell(c.ch1y)}</div></div>
     </div>`;
   }).join("");
- 
+
   // indicator matrix
   let html = `<thead><tr><th>Indicator</th><th>Reading</th><th class="c">Market</th>${SYMS.map(s => `<th class="c">${s}</th>`).join("")}</tr></thead><tbody>`;
   let group = null;
@@ -291,7 +291,7 @@ function render(d){
     r.addEventListener("click", toggle);
     r.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
   });
- 
+
   // other cryptos
   const others = d.others || [];
   $("others").innerHTML = others.length ? others.map(o => `<div class="other">
@@ -299,14 +299,14 @@ function render(d){
       ${[...new Set(o.items.map(x => x.tag))].map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
       <ul class="news">${o.items.slice(0, 2).map(x => `<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a> <small>${ago(x.date)}</small></li>`).join("")}</ul>
     </div>`).join("") : '<p class="meta">No other coin stands out in this week\'s ETF, whale, listing or regulation news.</p>';
- 
+
   // tabs
   $("tabs").innerHTML = FEED_TABS.map(([k, l]) => `<button type="button" role="tab" data-k="${k}" aria-selected="${k === activeTab}">${l}</button>`).join("");
   $("tabs").querySelectorAll("button").forEach(b => b.onclick = () => { activeTab = b.dataset.k; render(DATA); });
   const f = (d.feeds || {})[activeTab] || [];
   $("feed").innerHTML = f.length ? f.map(x => `<li>${toneDot(x.tone)}<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a> <small>${esc(x.source || "")} ${ago(x.date)}</small></li>`).join("")
     : '<li class="meta">No headlines returned for this theme.</li>';
- 
+
   // coin news
   $("coinnews").innerHTML = SYMS.map(s => {
     const c = (d.coins || {})[s] || {};
@@ -315,7 +315,7 @@ function render(d){
       `<li>${toneDot(x.tone)}<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a> <small>${ago(x.date)}</small></li>`).join("")
       : '<li class="meta">No recent headlines</li>'}</ul></div>`;
   }).join("");
- 
+
   // trends sparklines
   const tr = d.trendsSeries || {};
   const keys = Object.keys(tr).filter(k => tr[k] && tr[k].series);
@@ -325,11 +325,13 @@ function render(d){
     return `<div><svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="${scoreColour(tr[k].ratio >= 1.25 ? 70 : tr[k].ratio < 0.8 ? 30 : 50)}" stroke-width="2" points="${pts}"/></svg>
       ${esc(k)} &nbsp; ${tr[k].ratio != null ? tr[k].ratio.toFixed(2) + "x average" : ""}${tr[k].stale ? " (stale)" : ""}</div>`;
   }).join("") : '<p class="meta">No Google Trends data yet. It appears after the first GitHub Actions run; Wikipedia pageviews cover attention in the meantime.</p>';
- 
+
+  const rAge = d.rsiUpdated ? (Date.now() - Date.parse(d.rsiUpdated)) / 36e5 : null;
+  if (rAge != null && rAge > 3) $("error").innerHTML = `<p class="msg">The hourly RSI job last ran ${Math.round(rAge)} hours ago, so the 7 day, 1 month and 1 year moves and the RSI section are out of date. Check the "Update RSI data" workflow in GitHub Actions.</p>`;
   const t = new Date(d.updated);
   $("stamp").textContent = "Updated " + t.toLocaleString("en-AU", { dateStyle: "medium", timeStyle: "short" });
 }
- 
+
 async function load(force){
   $("error").innerHTML = "";
   try {
@@ -364,7 +366,7 @@ function renderRsi(){
   const cell = (l, v) => `<div>${l}<b style="color:${rsiColour(v)}">${v ?? "n/a"}</b></div>`;
   $("rsiHist").innerHTML = cell("Now (daily)", h.now) + cell("1 hour ago (hourly)", hp.prev) + cell("Yesterday", h.d1) +
     cell("Last week", h.w1) + cell("Last month", h.m1) + cell("Last year", h.y1);
- 
+
   // scatter: coins in market cap order, RSI on the vertical axis
   const pts = r.coins.map((c, i) => ({ c, i, v: c[rsiTf] })).filter(p => p.v != null);
   const W = 1000, H = 300, L = 34, R = 8, T = 10, B = 22, n2 = Math.max(r.coins.length - 1, 1);
@@ -417,11 +419,10 @@ $("rsiFind").addEventListener("input", () => RSI && renderRsiTable());
 $("rsiMore").onclick = () => { rsiAll = !rsiAll; renderRsiTable(); };
 loadRsi();
 setInterval(loadRsi, REFRESH_MINUTES * 60000);
- 
+
 $("refresh").onclick = () => { load(true); loadRsi(); };
 load(false);
 setInterval(() => load(false), REFRESH_MINUTES * 60000);
 </script>
 </body>
 </html>
- 
