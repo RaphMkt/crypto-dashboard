@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T03:51Z",
+ "updated": "2026-12-03T15:05Z",
  "m2": {
   "date": "2026-10-01",
   "level_bn": 23532.8,
@@ -16,7 +16,7 @@
   },
   "ETH": {
    "article": "Ethereum",
-   "ratio": 1.06
+   "ratio": 1.08
   },
   "SOL": {
    "article": "Solana_(blockchain_platform)",
