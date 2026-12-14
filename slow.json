@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T03:48Z",
+ "updated": "2026-12-14T08:58Z",
  "m2": {
   "date": "2026-10-01",
   "level_bn": 23532.8,
@@ -9,11 +9,11 @@
  "wiki": {
   "market": {
    "article": "Cryptocurrency",
-   "ratio": 1.04
+   "ratio": 1.0
   },
   "BTC": {
    "article": "Bitcoin",
-   "ratio": 1.28
+   "ratio": 1.2
   },
   "ETH": {
    "article": "Ethereum",
