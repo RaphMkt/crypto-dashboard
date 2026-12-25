@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T18:49Z",
+ "updated": "2026-12-25T00:08Z",
  "m2": {
   "date": "2026-10-01",
   "level_bn": 23532.8,
@@ -21,11 +21,11 @@
   },
   "SOL": {
    "article": "Solana_(blockchain_platform)",
-   "ratio": 1.16
+   "ratio": 1.15
   },
   "LINK": {
    "article": "Chainlink_(blockchain)",
-   "ratio": 1.64
+   "ratio": 1.65
   },
   "HYPE": {
    "article": "Hyperliquid",
