@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T01:18Z",
+ "updated": "2026-12-30T11:55Z",
  "m2": {
   "date": "2026-10-01",
   "level_bn": 23532.8,
@@ -9,23 +9,23 @@
  "wiki": {
   "market": {
    "article": "Cryptocurrency",
-   "ratio": 0.74
+   "ratio": 0.73
   },
   "BTC": {
    "article": "Bitcoin",
-   "ratio": 0.75
+   "ratio": 0.74
   },
   "ETH": {
    "article": "Ethereum",
-   "ratio": 0.74
+   "ratio": 0.71
   },
   "SOL": {
    "article": "Solana_(blockchain_platform)",
-   "ratio": 1.1
+   "ratio": 0.92
   },
   "LINK": {
    "article": "Chainlink_(blockchain)",
-   "ratio": 1.12
+   "ratio": 1.45
   },
   "HYPE": {
    "article": "Hyperliquid",
@@ -37,7 +37,7 @@
   },
   "AAVE": {
    "article": "Aave",
-   "ratio": 0.76
+   "ratio": 0.84
   }
  },
  "trends": {
