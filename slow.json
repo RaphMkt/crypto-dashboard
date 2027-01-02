@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T19:56Z",
+ "updated": "2027-01-02T01:11Z",
  "m2": {
   "date": "2026-10-01",
   "level_bn": 23532.8,
@@ -9,11 +9,11 @@
  "wiki": {
   "market": {
    "article": "Cryptocurrency",
-   "ratio": 0.71
+   "ratio": 0.7
   },
   "BTC": {
    "article": "Bitcoin",
-   "ratio": 0.76
+   "ratio": 0.78
   },
   "ETH": {
    "article": "Ethereum",
@@ -25,7 +25,7 @@
   },
   "LINK": {
    "article": "Chainlink_(blockchain)",
-   "ratio": 1.14
+   "ratio": 1.13
   },
   "HYPE": {
    "article": "Hyperliquid",
